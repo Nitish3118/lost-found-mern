@@ -9,11 +9,13 @@ export default function Login() {
 
   const navigate = useNavigate();
 
+  const BASE_URL = "https://lost-found-mern-bumx.onrender.com";
+
   const handleLogin = async () => {
     try {
       setError("");
 
-      const res = await axios.post("http://https://lost-found-mern-bumx.onrender.com/api/auth/login", {
+      const res = await axios.post(`${BASE_URL}/api/auth/login`, {
         email,
         password,
       });

@@ -10,11 +10,13 @@ export default function Register() {
 
   const navigate = useNavigate();
 
+  const BASE_URL = "https://lost-found-mern-bumx.onrender.com";
+
   const handleRegister = async () => {
     try {
       setError("");
 
-      await axios.post("http://https://lost-found-mern-bumx.onrender.com/api/auth/register", {
+      await axios.post(`${BASE_URL}/api/auth/register`, {
         name,
         email,
         password,

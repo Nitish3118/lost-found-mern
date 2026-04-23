@@ -7,17 +7,20 @@ export default function Dashboard() {
   const [title, setTitle] = useState("");
   const [query, setQuery] = useState("");
   const [editingId, setEditingId] = useState(null);
-  const [type, setType] = useState("lost"); // 🔥 NEW
+  const [type, setType] = useState("lost");
 
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
 
+  // 🔥 FIXED dependency
   useEffect(() => {
     if (!token) navigate("/");
-  }, []);
+  }, [token, navigate]);
+
+  const BASE_URL = "https://lost-found-mern-bumx.onrender.com";
 
   const fetchItems = async () => {
-    const res = await axios.get("http://https://lost-found-mern-bumx.onrender.com/api/items");
+    const res = await axios.get(`${BASE_URL}/api/items`);
     setItems(res.data);
   };
 
@@ -25,12 +28,12 @@ export default function Dashboard() {
     if (!title) return alert("Enter item name");
 
     await axios.post(
-      "http://https://lost-found-mern-bumx.onrender.com/api/items",
+      `${BASE_URL}/api/items`,
       {
         title,
         description: "Item",
         category: "General",
-        type: type, // 🔥 dynamic
+        type,
         location: "Campus",
       },
       {
@@ -43,7 +46,7 @@ export default function Dashboard() {
   };
 
   const deleteItem = async (id) => {
-    await axios.delete(`http://https://lost-found-mern-bumx.onrender.com/api/items/${id}`, {
+    await axios.delete(`${BASE_URL}/api/items/${id}`, {
       headers: { Authorization: token },
     });
     fetchItems();
@@ -51,16 +54,18 @@ export default function Dashboard() {
 
   const searchItems = async () => {
     const res = await axios.get(
-      `http://https://lost-found-mern-bumx.onrender.com/api/items/search?q=${query}`
+      `${BASE_URL}/api/items/search?q=${query}`
     );
     setItems(res.data);
   };
 
   const updateItem = async (id) => {
     await axios.put(
-      `http://https://lost-found-mern-bumx.onrender.com/api/items/${id}`,
+      `${BASE_URL}/api/items/${id}`,
       { title },
-      { headers: { Authorization: token } }
+      {
+        headers: { Authorization: token },
+      }
     );
 
     setEditingId(null);
@@ -79,7 +84,6 @@ export default function Dashboard() {
 
   return (
     <div style={{ padding: "20px", textAlign: "center" }}>
-      
       <h2>Dashboard</h2>
 
       <button onClick={logout} style={{ marginBottom: "20px" }}>
@@ -94,7 +98,6 @@ export default function Dashboard() {
           placeholder="Enter item"
         />
 
-        {/* 🔥 TYPE SELECT */}
         <select onChange={(e) => setType(e.target.value)} value={type}>
           <option value="lost">Lost</option>
           <option value="found">Found</option>
@@ -119,12 +122,15 @@ export default function Dashboard() {
       {items
         .filter((item) => item.type === "lost")
         .map((item) => (
-          <div key={item._id} style={{
-            background: "#2c2c3e",
-            margin: "10px",
-            padding: "10px",
-            borderRadius: "8px"
-          }}>
+          <div
+            key={item._id}
+            style={{
+              background: "#2c2c3e",
+              margin: "10px",
+              padding: "10px",
+              borderRadius: "8px",
+            }}
+          >
             {editingId === item._id ? (
               <>
                 <input
@@ -136,13 +142,17 @@ export default function Dashboard() {
             ) : (
               <>
                 <p>{item.title}</p>
-                <button onClick={() => {
-                  setEditingId(item._id);
-                  setTitle(item.title);
-                }}>
+                <button
+                  onClick={() => {
+                    setEditingId(item._id);
+                    setTitle(item.title);
+                  }}
+                >
                   Edit
                 </button>
-                <button onClick={() => deleteItem(item._id)}>Delete</button>
+                <button onClick={() => deleteItem(item._id)}>
+                  Delete
+                </button>
               </>
             )}
           </div>
@@ -153,12 +163,15 @@ export default function Dashboard() {
       {items
         .filter((item) => item.type === "found")
         .map((item) => (
-          <div key={item._id} style={{
-            background: "#2c2c3e",
-            margin: "10px",
-            padding: "10px",
-            borderRadius: "8px"
-          }}>
+          <div
+            key={item._id}
+            style={{
+              background: "#2c2c3e",
+              margin: "10px",
+              padding: "10px",
+              borderRadius: "8px",
+            }}
+          >
             {editingId === item._id ? (
               <>
                 <input
@@ -170,13 +183,17 @@ export default function Dashboard() {
             ) : (
               <>
                 <p>{item.title}</p>
-                <button onClick={() => {
-                  setEditingId(item._id);
-                  setTitle(item.title);
-                }}>
+                <button
+                  onClick={() => {
+                    setEditingId(item._id);
+                    setTitle(item.title);
+                  }}
+                >
                   Edit
                 </button>
-                <button onClick={() => deleteItem(item._id)}>Delete</button>
+                <button onClick={() => deleteItem(item._id)}>
+                  Delete
+                </button>
               </>
             )}
           </div>
