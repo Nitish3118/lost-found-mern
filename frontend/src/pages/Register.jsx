@@ -14,7 +14,7 @@ export default function Register() {
     try {
       setError("");
 
-      await axios.post("http://localhost:5000/api/auth/register", {
+      await axios.post("http://https://lost-found-mern-bumx.onrender.com/api/auth/register", {
         name,
         email,
         password,

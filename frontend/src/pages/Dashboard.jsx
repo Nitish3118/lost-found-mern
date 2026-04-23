@@ -17,7 +17,7 @@ export default function Dashboard() {
   }, []);
 
   const fetchItems = async () => {
-    const res = await axios.get("http://localhost:5000/api/items");
+    const res = await axios.get("http://https://lost-found-mern-bumx.onrender.com/api/items");
     setItems(res.data);
   };
 
@@ -25,7 +25,7 @@ export default function Dashboard() {
     if (!title) return alert("Enter item name");
 
     await axios.post(
-      "http://localhost:5000/api/items",
+      "http://https://lost-found-mern-bumx.onrender.com/api/items",
       {
         title,
         description: "Item",
@@ -43,7 +43,7 @@ export default function Dashboard() {
   };
 
   const deleteItem = async (id) => {
-    await axios.delete(`http://localhost:5000/api/items/${id}`, {
+    await axios.delete(`http://https://lost-found-mern-bumx.onrender.com/api/items/${id}`, {
       headers: { Authorization: token },
     });
     fetchItems();
@@ -51,14 +51,14 @@ export default function Dashboard() {
 
   const searchItems = async () => {
     const res = await axios.get(
-      `http://localhost:5000/api/items/search?q=${query}`
+      `http://https://lost-found-mern-bumx.onrender.com/api/items/search?q=${query}`
     );
     setItems(res.data);
   };
 
   const updateItem = async (id) => {
     await axios.put(
-      `http://localhost:5000/api/items/${id}`,
+      `http://https://lost-found-mern-bumx.onrender.com/api/items/${id}`,
       { title },
       { headers: { Authorization: token } }
     );
